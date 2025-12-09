@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muna Joyería - Elegancia Atemporal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-beige: #F5E9D9;
+            --secondary-brown: #8B6B4A;
+            --dark-brown: #5D4037;
+            --light-beige: #FAF3EB;
+            --accent-gold: #D4AF37;
+        }
+        
+        body {
+            background-color: var(--light-beige);
+            color: var(--dark-brown);
+            line-height: 1.6;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(139, 107, 74, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+        
+        .brand-name {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--dark-brown);
+        }
+        
+        .slogan {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--secondary-brown);
+            margin-top: -5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-brown);
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+        
+        nav a.active {
+            color: var(--accent-gold);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--secondary-brown);
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-gold);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Carrusel */
+        .carousel-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            height: 500px;
+            position: relative;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(93, 64, 55, 0.9));
+            color: white;
+            padding: 2rem;
+        }
+        
+        .carousel-caption h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--dark-brown);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        
+        .carousel-btn:hover {
+            background-color: white;
+        }
+        
+        .carousel-prev {
+            left: 20px;
+        }
+        
+        .carousel-next {
+            right: 20px;
+        }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-dot.active {
+            background-color: var(--accent-gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(93, 64, 55, 0.7), rgba(93, 64, 55, 0.7)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-brown);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Pestañas de contenido */
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 1rem;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--primary-beige);
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab-btn:hover {
+            color: var(--accent-gold);
+        }
+        
+        .tab-btn.active {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-description {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-brown);
+        }
+        
+        .price.old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+        
+        .discount {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        /* Información de la empresa */
+        .about-content, .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .about-content h2, .contact-content h2 {
+            color: var(--secondary-brown);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--primary-beige);
+        }
+        
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chatbot-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .chatbot-btn:hover {
+            background-color: var(--secondary-brown);
+            transform: scale(1.1);
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background-color: var(--secondary-brown);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+        }
+        
+        .bot-message {
+            background-color: var(--primary-beige);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background-color: var(--accent-gold);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-input input {
+            flex-grow: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+        }
+        
+        .chatbot-input button {
+            background-color: var(--secondary-brown);
+            color: white;
+            border: none;
+            width: 45px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--primary-beige);
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: var(--primary-beige);
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 233, 217, 0.2);
+            color: rgba(245, 233, 217, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .carousel-slide {
+                height: 350px;
+            }
+            
+            .carousel-caption h2 {
+                font-size: 1.8rem;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 450px;
+            }
+            
+            .brand-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <!-- Logo con nombre simplificado -->
+                <img src="logo.jpg" alt="Logo Muna Joyería" class="logo" onerror="this.onerror=null; this.src='D:\joyria.index\imagenes\Logo joyeria moderno beige y marron.jpg'">
+                <div>
+                    <h1 class="brand-name">MUNA</h1>
+                    <p class="slogan">Elegancia atemporal en cada pieza</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-tab="inicio">Inicio</a></li>
+                    <li><a href="#" data-tab="productos">Productos</a></li>
+                    <li><a href="#" data-tab="nosotros">Nosotros</a></li>
+                    <li><a href="#" data-tab="contacto">Contacto</a></li>
+                    <li><a href="#" class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">3</span>
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Carrusel de Imágenes -->
+    <div class="carousel-container">
+        <div class="carousel">
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+                <img src="imagen1.jpg" alt="Colección Oro" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+                <div class="carousel-caption">
+                    <h2>Colección Oro 24K</h2>
+                    <p>Descubre nuestra exclusiva línea de joyería en oro puro</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+                <img src="imagen2.jpg" alt="Anillos de Compromiso" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+                <div class="carousel-caption">
+                    <h2>Anillos de Compromiso</h2>
+                    <p>Encuentra el anillo perfecto para ese momento especial</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+                <img src="imagen3.jpg" alt="Joyas con Diamantes" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1594576722512-582d5577dc56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+                <div class="carousel-caption">
+                    <h2>Diamantes Excepcionales</h2>
+                    <p>Piezas únicas con diamantes de la más alta calidad</p>
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+                <img src="imagen4.jpg" alt="Colección Plata" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535632787359-860da13e1f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+                <div class="carousel-caption">
+                    <h2>Colección Plata Sterling</h2>
+                    <p>Elegantes piezas en plata 925 para el día a día</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="carousel-btn carousel-prev">‹</button>
+        <button class="carousel-btn carousel-next">›</button>
+        
+        <div class="carousel-dots">
+            <button class="carousel-dot active" data-slide="0"></button>
+            <button class="carousel-dot" data-slide="1"></button>
+            <button class="carousel-dot" data-slide="2"></button>
+            <button class="carousel-dot" data-slide="3"></button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Joyería que Cuenta Tu Historia</h1>
+        <p>Descubre nuestra exclusiva colección de piezas artesanales, diseñadas para resaltar tu belleza única y acompañarte en cada momento especial.</p>
+        <a href="#productos" class="btn">Explora la Colección</a>
+    </section>
+
+    <!-- Contenido con pestañas -->
+    <section class="tabs-container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="productos">Nuestros Productos</button>
+            <button class="tab-btn" data-tab="nosotros">Sobre Muna</button>
+            <button class="tab-btn" data-tab="contacto">Contacto</button>
+        </div>
+        
+        <!-- Pestaña de Productos -->
+        <div id="productos" class="tab-content active">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-brown);">Colección Exclusiva</h2>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <img src="imagen1.jpg" alt="Collar Diamante" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Collar de Diamantes Luna</h3>
+                        <p class="product-description">Collar elegante con diamantes de conflicto cero y cadena de oro de 18k. Perfecto para ocasiones especiales.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price old">$1,450</span>
+                                <span class="price">$1,250</span>
+                                <span class="discount">14% OFF</span>
+                            </div>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <img src="imagen2.jpg" alt="Anillo Zafiro" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1594576722512-582d5577dc56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Anillo Zafiro Estrella</h3>
+                        <p class="product-description">Anillo con zafiro azul natural rodeado de diamantes pequeños, montado en platino.</p>
+                        <div class="product-price">
+                            <span class="price">$890</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <img src="imagen3.jpg" alt="Aretes Perlas" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535632787359-860da13e1f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Aretes de Perlas Marinas</h3>
+                        <p class="product-description">Aretes con perlas naturales del Mar del Sur y detalles en oro amarillo de 14k. Hechos a mano.</p>
+                        <div class="product-price">
+                            <span class="price">$450</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <img src="imagen4.jpg" alt="Brazalete Oro" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Brazalete de Oro Tejido</h3>
+                        <p class="product-description">Brazalete artesanal tejido a mano en oro de 18k con cierre de seguridad. Diseño único y versátil.</p>
+                        <div class="product-price">
+                            <span class="price">$1,150</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 5 -->
+                <div class="product-card">
+                    <img src="imagen5.jpg" alt="Set Collar y Aretes" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Set Esmeralda Real</h3>
+                        <p class="product-description">Set completo con collar y aretes con esmeraldas colombianas y diamantes en oro blanco.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price old">$3,200</span>
+                                <span class="price">$2,750</span>
+                                <span class="discount">15% OFF</span>
+                            </div>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 6 -->
+                <div class="product-card">
+                    <img src="imagen6.jpg" alt="Pulsera Diamantes" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Pulsera de Diamantes Eternidad</h3>
+                        <p class="product-description">Pulsera con diamantes a todo alrededor en oro blanco de 18k. Ajustable y elegante.</p>
+                        <div class="product-price">
+                            <span class="price">$1,850</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 7 -->
+                <div class="product-card">
+                    <img src="imagen1.jpg" alt="Anillo Rubí" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Anillo Rubí Pasión</h3>
+                        <p class="product-description">Anillo con rubí birmano ovalado y diamantes laterales en oro amarillo de 18k.</p>
+                        <div class="product-price">
+                            <span class="price">$1,100</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 8 -->
+                <div class="product-card">
+                    <img src="imagen2.jpg" alt="Colgante Corazón" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Colgante Corazón de Diamantes</h3>
+                        <p class="product-description">Colgante en forma de corazón con pequeños diamantes incrustados, en oro rosa de 14k.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price old">$650</span>
+                                <span class="price">$550</span>
+                                <span class="discount">12% OFF</span>
+                            </div>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 9 -->
+                <div class="product-card">
+                    <img src="imagen3.jpg" alt="Tobillera Plata" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535632787359-860da13e1f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Tobillera de Plata con Dijes</h3>
+                        <p class="product-description">Tobillera ajustable de plata 925 con pequeños dijes de símbolos de la suerte.</p>
+                        <div class="product-price">
+                            <span class="price">$120</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 10 -->
+                <div class="product-card">
+                    <img src="imagen4.jpg" alt="Reloj Joya" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1594576722512-582d5577dc56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Reloj de Pulsera con Diamantes</h3>
+                        <p class="product-description">Reloj suizo con esfera de madreperla, marco de diamantes y correa de piel de cocodrilo.</p>
+                        <div class="product-price">
+                            <span class="price">$3,500</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 11 -->
+                <div class="product-card">
+                    <img src="imagen5.jpg" alt="Broche Vintage" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Broche Vintage Flor de Lis</h3>
+                        <p class="product-description">Broche vintage inspirado en los años 20, con circonitas y baño de oro de 24k.</p>
+                        <div class="product-price">
+                            <span class="price">$280</span>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 12 -->
+                <div class="product-card">
+                    <img src="imagen6.jpg" alt="Conjunto Matrimonio" class="product-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="product-info">
+                        <h3 class="product-title">Conjunto para Matrimonio</h3>
+                        <p class="product-description">Anillos de compromiso y boda en platino con diamantes. Personalizable con inscripciones.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price old">$2,800</span>
+                                <span class="price">$2,350</span>
+                                <span class="discount">18% OFF</span>
+                            </div>
+                            <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pestaña Sobre Nosotros -->
+        <div id="nosotros" class="tab-content">
+            <div class="about-content">
+                <h2>Sobre Muna Joyería</h2>
+                <p>Fundada en 2010, Muna es una joyería familiar que combina tradición artesanal con diseño contemporáneo. Nuestro nombre, "Muna", significa "deseo" en árabe, reflejando nuestro compromiso de crear piezas que representen los sueños y aspiraciones de quienes las llevan.</p>
+                
+                <h3 style="margin-top: 1.5rem; color: var(--secondary-brown);">Nuestra Filosofía</h3>
+                <p>Creemos en la joyería ética y sostenible. Todas nuestras piezas están fabricadas con metales y gemas provenientes de fuentes responsables. Trabajamos directamente con mineros artesanales y comunidades locales para garantizar prácticas justas.</p>
+                
+                <h3 style="margin-top: 1.5rem; color: var(--secondary-brown);">Artesanía</h3>
+                <p>Cada pieza Muna es creada por nuestros artesanos expertos, que dedican horas de trabajo meticuloso para garantizar la más alta calidad. Nuestros diseños son únicos y limitados, asegurando que tu joya sea tan especial como tú.</p>
+                
+                <h3 style="margin-top: 1.5rem; color: var(--secondary-brown);">Compromiso de Calidad</h3>
+                <p>Ofrecemos una garantía de por vida en todas nuestras piezas y servicio de mantenimiento gratuito durante el primer año. Tu satisfacción es nuestra prioridad.</p>
+            </div>
+        </div>
+        
+        <!-- Pestaña de Contacto -->
+        <div id="contacto" class="tab-content">
+            <div class="contact-content">
+                <h2>Contáctanos</h2>
+                <p>Estamos aquí para ayudarte a encontrar la pieza perfecta o responder cualquier pregunta que puedas tener.</p>
+                
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: var(--secondary-brown); margin-bottom: 1rem;">Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent-gold);"></i> Av. Principal 123, Ciudad Joyera</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent-gold);"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px; color: var(--accent-gold);"></i> info@munajoyeria.com</p>
+                    <p><i class="fas fa-clock" style="margin-right: 10px; color: var(--accent-gold);"></i> Lunes a Viernes: 10:00 - 19:00 | Sábados: 10:00 - 15:00</p>
+                </div>
+                
+                <h3 style="margin-top: 2rem; color: var(--secondary-brown);">Visítanos</h3>
+                <p>Te invitamos a visitar nuestra tienda física para experimentar la belleza de nuestras piezas en persona. Nuestros expertos en joyería estarán encantados de asesorarte.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbotToggle">
+            <i class="fas fa-comments"></i>
+        </button>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>Asistente Muna</h3>
+                <button class="close-chatbot" id="closeChatbot">&times;</button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    ¡Hola! Soy el asistente virtual de Muna Joyería. ¿En qué puedo ayudarte hoy?
+                </div>
+                <div class="message bot-message">
+                    Puedo ayudarte con información sobre productos, precios, envíos o cualquier consulta sobre nuestras joyas.
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Escribe tu mensaje...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Muna Joyería</h3>
+                <p>Creando piezas únicas que cuentan historias desde 2010. Nuestro compromiso es con la calidad, la ética y la belleza atemporal.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#productos">Colección</a>
+                <a href="#nosotros">Nuestra Historia</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos y Condiciones</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <a href="#">Diseño Personalizado</a>
+                <a href="#">Engaste de Gemas</a>
+                <a href="#">Limpieza y Mantenimiento</a>
+                <a href="#">Certificación de Autenticidad</a>
+                <a href="#">Regalos Corporativos</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Suscríbete para recibir novedades, ofertas exclusivas y consejos de cuidado de joyas.</p>
+                <input type="email" placeholder="Tu correo electrónico" style="width: 100%; padding: 0.8rem; margin-top: 1rem; border: none; border-radius: 5px;">
+                <button class="btn" style="margin-top: 0.5rem; width: 100%;">Suscribirse</button>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Muna Joyería. Todos los derechos reservados. | Diseñado con pasión por la belleza atemporal.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación entre pestañas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carrusel de imágenes
+            const carousel = document.querySelector('.carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const prevBtn = document.querySelector('.carousel-prev');
+            const nextBtn = document.querySelector('.carousel-next');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Función para actualizar el carrusel
+            function updateCarousel() {
+                carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Actualizar dots
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            // Función para ir al slide siguiente
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }
+            
+            // Función para ir al slide anterior
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+            
+            // Event listeners para los botones
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Event listeners para los dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateCarousel();
+                });
+            });
+            
+            // Auto-slide cada 5 segundos
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            // Pausar el auto-slide cuando el mouse está sobre el carrusel
+            const carouselContainer = document.querySelector('.carousel-container');
+            carouselContainer.addEventListener('mouseenter', () => {
+                clearInterval(slideInterval);
+            });
+            
+            carouselContainer.addEventListener('mouseleave', () => {
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // Navegación por pestañas
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            // Funcionalidad para botones de pestañas
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Remover clase active de todos los botones y contenidos
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Activar la pestaña seleccionada
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Actualizar navegación
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if(link.getAttribute('data-tab') === tabId) {
+                            link.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Funcionalidad para enlaces de navegación
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabId = link.getAttribute('data-tab');
+                    
+                    if(tabId) {
+                        // Remover clase active de todos los botones y contenidos
+                        tabBtns.forEach(b => b.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        
+                        // Activar la pestaña seleccionada
+                        link.classList.add('active');
+                        document.getElementById(tabId).classList.add('active');
+                        
+                        // Encontrar y activar el botón correspondiente
+                        document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+                    }
+                });
+            });
+            
+            // Chatbot
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            const closeChatbot = document.getElementById('closeChatbot');
+            const sendMessageBtn = document.getElementById('sendMessage');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            
+            // Abrir/cerrar chatbot
+            chatbotToggle.addEventListener('click', () => {
+                chatbotWindow.style.display = 'flex';
+            });
+            
+            closeChatbot.addEventListener('click', () => {
+                chatbotWindow.style.display = 'none';
+            });
+            
+            // Respuestas del chatbot
+            const chatbotResponses = {
+                "hola": ["¡Hola! ¿En qué puedo ayudarte hoy?", "¡Hola! Bienvenido a Muna Joyería. ¿Te interesa alguna pieza en particular?"],
+                "precio": ["Nuestros precios varían según los materiales y la complejidad del diseño. Las piezas van desde $250 hasta $5,000. ¿Hay alguna pieza específica sobre la que te gustaría saber el precio?", "Todas nuestras joyas tienen precios competitivos considerando la calidad de los materiales y la artesanía. ¿Te interesa alguna categoría en particular: collares, anillos, aretes o pulseras?"],
+                "envío": ["Ofrecemos envío gratuito en compras mayores a $500. Los pedidos normalmente se entregan en 3-5 días hábiles. También ofrecemos envío exprés por un costo adicional.", "Realizamos envíos a todo el país. El tiempo de entrega estándar es de 3-5 días hábiles. ¿Necesitas que tu pedido llegue para una fecha especial?"],
+                "garantía": ["Todas nuestras piezas tienen garantía de por vida contra defectos de fabricación. Además, ofrecemos mantenimiento gratuito durante el primer año.", "Nos enorgullece la calidad de nuestras joyas. Ofrecemos garantía completa y servicio de reparación. ¿Hay alguna pieza específica sobre la que te preocupe la durabilidad?"],
+                "contacto": ["Puedes contactarnos al +1 (555) 123-4567, por email a info@munajoyeria.com, o visitarnos en Av. Principal 123, Ciudad Joyera. Nuestro horario es de Lunes a Viernes de 10:00 a 19:00.", "Estamos disponibles para ayudarte. ¿Prefieres que te contactemos por teléfono o por correo electrónico?"],
+                "default": ["Entiendo tu pregunta, pero necesito más información para ayudarte mejor. ¿Podrías ser más específico? También puedo ayudarte con información sobre productos, precios, envíos o nuestra política de garantías."]
+            };
+            
+            // Enviar mensaje
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (message === "") return;
+                
+                // Añadir mensaje del usuario
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message user-message';
+                userMessage.textContent = message;
+                chatbotMessages.appendChild(userMessage);
+                
+                // Limpiar input
+                chatbotInput.value = '';
+                
+                // Desplazar hacia abajo
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                
+                // Respuesta del bot después de un breve retraso
+                setTimeout(() => {
+                    let response = "";
+                    const lowerMessage = message.toLowerCase();
+                    
+                    if (lowerMessage.includes('hola') || lowerMessage.includes('buenas')) {
+                        response = chatbotResponses.hola[Math.floor(Math.random() * chatbotResponses.hola.length)];
+                    } else if (lowerMessage.includes('precio') || lowerMessage.includes('cuánto') || lowerMessage.includes('cuesta')) {
+                        response = chatbotResponses.precio[Math.floor(Math.random() * chatbotResponses.precio.length)];
+                    } else if (lowerMessage.includes('envío') || lowerMessage.includes('entrega') || lowerMessage.includes('enviar')) {
+                        response = chatbotResponses.envío[Math.floor(Math.random() * chatbotResponses.envío.length)];
+                    } else if (lowerMessage.includes('garantía') || lowerMessage.includes('devolución') || lowerMessage.includes('calidad')) {
+                        response = chatbotResponses.garantía[Math.floor(Math.random() * chatbotResponses.garantía.length)];
+                    } else if (lowerMessage.includes('contacto') || lowerMessage.includes('teléfono') || lowerMessage.includes('email') || lowerMessage.includes('dirección')) {
+                        response = chatbotResponses.contacto[Math.floor(Math.random() * chatbotResponses.contacto.length)];
+                    } else {
+                        response = chatbotResponses.default[0];
+                    }
+                    
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'message bot-message';
+                    botMessage.textContent = response;
+                    chatbotMessages.appendChild(botMessage);
+                    
+                    // Desplazar hacia abajo
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }, 1000);
+            }
+            
+            // Event listeners para enviar mensajes
+            sendMessageBtn.addEventListener('click', sendMessage);
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Añadir productos al carrito
+            const addToCartButtons = document.querySelectorAll('.product-price .btn');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 3;
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    count++;
+                    cartCount.textContent = count;
+                    
+                    // Efecto visual
+                    this.textContent = "¡Añadido!";
+                    this.style.backgroundColor = "var(--secondary-brown)";
+                    
+                    setTimeout(() => {
+                        this.textContent = "Añadir";
+                        this.style.backgroundColor = "";
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
